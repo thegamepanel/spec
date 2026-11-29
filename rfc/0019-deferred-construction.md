@@ -1,9 +1,9 @@
 ---
 id: RFC-0019
 title: Deferred construction
-status: proposed
+status: accepted
 created: 2026-11-27
-decided:
+decided: 2026-11-29
 depends: []
 updates: [RFC-0001, RFC-0006, RFC-0007]
 obsoletes: []
