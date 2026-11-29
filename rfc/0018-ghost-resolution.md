@@ -1,9 +1,9 @@
 ---
 id: RFC-0018
 title: Ghost resolution
-status: proposed
+status: withdrawn
 created: 2026-11-19
-decided:
+decided: 2026-11-27
 depends: [ADR-0002, ADR-0029]
 updates: [RFC-0001, RFC-0006, RFC-0007]
 obsoletes: []
@@ -320,3 +320,5 @@ These will change for code that resolves through the container today:
 ## Open questions
 
 ## Changelog
+
+- 2026-11-27: Withdrawn. [RFC-0019](0019-deferred-construction.md) removes `Ghost` in place of this design.

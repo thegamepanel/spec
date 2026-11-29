@@ -136,7 +136,7 @@ A module installed as a Composer package of type `tgp-module` into the modules d
 
 ## Ghost object
 
-An object of the final class that the dependency injection container creates uninitialised. When it is first accessed, its constructor runs on that same object through the container. From then on it is the instance itself, not a stand-in for one. A dependency marked with the `Ghost` attribute receives a ghost object only where the container would construct the instance itself.
+An object of the final class that the dependency injection container creates uninitialised. When it is first accessed, its constructor runs on that same object through the container. From then on it is the instance itself, not a stand-in for one. A dependency is resolved as a ghost object with the `Ghost` attribute.
 
 ## Ghost resolution
 
@@ -284,7 +284,7 @@ A path beneath a root, joined onto it by `Paths`. The root's trailing separator 
 
 ## Resolution
 
-Producing an instance of a class through the dependency injection container, from a binding or automatically from its constructor. It is also the object that describes such a request. The object holds details such as the class, any constructor arguments and a name or qualifier. It also records whether the resolution asks for a lazy proxy or a ghost object, or to be liminal.
+Producing an instance of a class through the dependency injection container, from a binding or automatically from its constructor. It is also the object that describes such a request. The object holds details such as the class, any constructor arguments and a name or qualifier. It also records whether the resolution asks for a lazy proxy, or to be liminal.
 
 ## Resolution stack
 
