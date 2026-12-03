@@ -104,6 +104,10 @@ public function __construct(
 `DriveResolver` will take the catalogue as its own dependency, and return what `get()` returns for the attribute's name.
 A name with no given drive will throw `UnknownDriveException` from `get()`.
 
+`DriveResolver` will throw `InvalidDriveDependencyException` when it is given a dependency that does not carry the
+`Drive` attribute, or one that is not typed exactly `FilesystemOperator`. `DatabaseResolver` does the same under
+[RFC-0003](0003-database-component.md).
+
 ### What stays a path
 
 `Paths`, from [RFC-0005](0005-paths-value-object.md), will gain a sixth [root](../GLOSSARY.md#root). Three of its roots
@@ -164,11 +168,12 @@ its path within the `config` drive, such as `config.d/10-panel.toml`.
 
 ### Errors
 
-Every exception this component throws will implement `FilesystemException`, a marker contract the component defines,
-as `ContainerException` and `ConfigException` do for theirs. Flysystem defines a marker of the same name, and the two
-are told apart by namespace.
+Every exception this component throws will implement `Engine\Filesystem\Contracts\FilesystemException`, a marker
+contract the component defines, as `ContainerException` and `ConfigException` do for theirs. Flysystem's own marker is
+`League\Flysystem\FilesystemException`.
 
 `UnknownDriveException` will be thrown when a name has no [given drive](../GLOSSARY.md#given-drive).
+`InvalidDriveDependencyException` will be thrown when `DriveResolver` is given a dependency it cannot serve.
 
 Configuration loading will keep throwing `InvalidConfigException` when a configuration file cannot be read, parsed or
 hydrated, as in [RFC-0004](0004-toml-configuration-loading.md). Where a Flysystem failure is the cause,
@@ -208,6 +213,10 @@ this design.
 **Naming the attribute `Filesystem`.** I rejected this because Flysystem's concrete class has the same name, and the two
 would often be used in the same file.
 
+**Accepting `FilesystemReader` and `FilesystemWriter`**, the narrower interfaces `FilesystemOperator` extends, so a
+dependency that only reads could say so in its type. I rejected this because `DatabaseResolver` accepts only the exact
+type under [RFC-0003](0003-database-component.md), and `DriveResolver` follows it.
+
 **Calling each named filesystem a disk.** I rejected this because [ADR-0021](../adr/0021-flysystem-only.md) uses disk in
 its literal sense, for local storage, and game server hosting uses disk for a server's own storage.
 
@@ -244,7 +253,8 @@ exception for one directory that is both a path and a filesystem.
   bound into the container. Removed `has()` and the exception that wrapped Flysystem's failures. Listings skip hidden
   files and directories, `Paths` loses the joining methods of the three drive roots, and the bootstrap order is reduced
   to the constraint this design needs. Backwards compatibility now states how `TomlLoader` and its error messages
-  change, and Out of scope lists only remote adapters.
+  change, and Out of scope lists only remote adapters. Named the component's namespace, and added
+  `InvalidDriveDependencyException` for a dependency `DriveResolver` cannot serve.
 
 ## Sources
 
@@ -271,8 +281,9 @@ exception for one directory that is both a path and a filesystem.
   an instance; dropping the exception that wrapped Flysystem's failures, which nothing threw; the listing including only
   visible files; `Paths` losing the joining methods of the three drive roots; the bootstrap order reduced to the
   constraint this design needs; and the alternatives rejected for each: first written down on 2026-11-29.
-- Removing `has()`, because nothing in the design calls it and `get()` already throws on an unknown name: first
-  written down on 2026-12-03.
+- Removing `has()`, because nothing in the design calls it and `get()` already throws on an unknown name; the
+  `Engine\Filesystem` namespace; `InvalidDriveDependencyException` for a dependency `DriveResolver` cannot serve; and
+  the alternative rejected for its type rule: first written down on 2026-12-03.
 
 [#71]: https://github.com/thegamepanel/panel/issues/71
 [#72]: https://github.com/thegamepanel/panel/issues/72
