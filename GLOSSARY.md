@@ -98,6 +98,10 @@ Releasing what a cycle instance holds when its cycle closes, such as an open tra
 
 The cycle instances the dependency injection container disposes of when their cycle closes, in the order they were constructed. They are disposed of from the last to the first, so an instance is disposed of before the instances it depended on when it was constructed.
 
+## Drive
+
+A named Flysystem filesystem that the engine reads and writes through. Whatever stores its files, such as local storage, memory or object storage, it is treated the same as a storage drive would be.
+
 ## Drop-in
 
 A TOML file in `config.d`, merged over the main configuration file in filename order. Where both values are arrays and neither is a non-empty list they merge recursively, and otherwise the drop-in's value replaces the one already there.
@@ -142,9 +146,10 @@ An object of the final class that the dependency injection container creates uni
 
 A resolution that asks for a ghost object. It is made for a dependency marked with `Ghost`, or requested through `ghost()`. Where nothing is cached for it, and the container would construct the instance itself, a ghost object is created before its constructor runs. A ghost resolution of a binding that holds an instance or a factory is resolved as every other resolution is. So is a ghost resolution of a class with no properties that could trigger initialisation.
 
-## Given filesystem
+<a id="given-filesystem"></a>
+## Given drive
 
-A filesystem constructed by whatever composes the engine and handed to the filesystem catalogue, such as the configuration, data or cache filesystem.
+A drive constructed by whatever composes the engine and handed to the drive catalogue, such as the `config`, `data` or `cache` drive.
 
 ## Handler reference
 
